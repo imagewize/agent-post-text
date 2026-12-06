@@ -1,5 +1,10 @@
 # Agent Post Text
 
+> **Deprecated.** This plugin is replaced by [Waygate](https://github.com/imagewize/waygate) 1.6.0 or later,
+> which provides `waygate/update-post-text`: the same dry-run-first edit, with whole-text-run
+> matching, sanitized replacements, and only pages and posts editable by default. Install Waygate,
+> point your agents at the new ability and deactivate this plugin. The repository is archived.
+
 Registers one WordPress ability, `agent/update-post-text`: a **dry-run-first find/replace on the
 visible text of a post**, made for AI agents (and careful humans).
 

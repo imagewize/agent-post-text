@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Agent Post Text
- * Description: Registers the agent/update-post-text ability: a dry-run-first find/replace on the visible text of a post, for AI agents.
- * Version:     0.1.0
+ * Description: Deprecated: use Waygate 1.6.0+, which provides waygate/update-post-text. Registers the agent/update-post-text ability, a dry-run-first find/replace on the visible text of a post, for AI agents.
+ * Version:     0.2.0
  * Requires at least: 6.9
  * Requires PHP:      8.0
  * Author:      Imagewize
@@ -241,3 +241,28 @@ function update_post_text( array $input ) {
 
 	return $response;
 }
+
+/**
+ * Tell administrators this plugin is replaced by Waygate.
+ *
+ * Waygate 1.6.0 added waygate/update-post-text, which uses the same whole-text-run rules as
+ * Waygate's page editing, sanitizes replacements and only edits pages and posts. This plugin
+ * keeps working until it is deactivated.
+ */
+function deprecation_notice() {
+	if ( ! current_user_can( 'activate_plugins' ) ) {
+		return;
+	}
+
+	$has_waygate = function_exists( 'wp_get_ability' ) && null !== wp_get_ability( 'waygate/update-post-text' );
+
+	$message = $has_waygate
+		? __( 'Agent Post Text is deprecated. Waygate now provides the same edit as waygate/update-post-text; point your agents at it and deactivate this plugin.', 'agent-post-text' )
+		: __( 'Agent Post Text is deprecated. Install or update Waygate (1.6.0 or later) for waygate/update-post-text, then deactivate this plugin.', 'agent-post-text' );
+
+	printf(
+		'<div class="notice notice-warning"><p>%s</p></div>',
+		esc_html( $message )
+	);
+}
+add_action( 'admin_notices', __NAMESPACE__ . '\deprecation_notice' );
